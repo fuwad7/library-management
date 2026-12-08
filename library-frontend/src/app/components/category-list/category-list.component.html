@@ -1,0 +1,40 @@
+<div class="page-container">
+  <div class="page-header">
+    <h1>Categories</h1>
+    <a routerLink="/categories/add" class="btn btn-primary">
+      <span class="btn-icon">+</span> Add Category
+    </a>
+  </div>
+
+  <div *ngIf="successMessage" class="alert alert-success">
+    {{ successMessage }}
+  </div>
+  <div *ngIf="errorMessage" class="alert alert-error">
+    {{ errorMessage }}
+  </div>
+
+  <div class="table-container">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Description</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let category of categories">
+          <td>{{ category.name }}</td>
+          <td>{{ category.description || '—' }}</td>
+          <td class="actions-cell">
+            <a [routerLink]="['/categories/edit', category.id]" class="btn btn-sm btn-edit">Edit</a>
+            <button (click)="deleteCategory(category.id!, category.name)" class="btn btn-sm btn-delete">Delete</button>
+          </td>
+        </tr>
+        <tr *ngIf="categories.length === 0">
+          <td colspan="3" class="empty-message">No categories found. Add one to get started!</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

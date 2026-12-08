@@ -1,0 +1,23 @@
+$kind: http-request
+url: "{{baseUrl}}/api/books/createBook"
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \  \"isbn\": \"PM-2026-001\",\r
+
+    \  \"title\": \"Learning Spring Boot\",\r
+
+    \  \"publisher\": \"Test Publisher\",\r
+
+    \  \"publishedYear\": 2024,\r
+
+    \  \"totalCopies\": 5,\r
+
+    \  \"authorId\": 2,\r
+
+    \  \"categoryId\": 3\r
+
+    }"
+order: 1398631427990206

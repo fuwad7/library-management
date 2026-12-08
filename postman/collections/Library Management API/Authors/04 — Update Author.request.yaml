@@ -1,0 +1,15 @@
+$kind: http-request
+url: "{{baseUrl}}/api/authors/updateAuthor/4"
+method: PUT
+body:
+  type: json
+  content: "{\r
+
+    \  \"name\": \"Noakhailla Nadim\",\r
+
+    \  \"email\": \"Noakhailla.Nadim2026@example.com\",\r
+
+    \  \"biography\": \"Updated author biography\"\r
+
+    }"
+order: 2766875753995190

@@ -1,0 +1,4 @@
+$kind: http-request
+url: "{{baseUrl}}/api/categories/getAllCategories"
+method: GET
+order: 1792388091117

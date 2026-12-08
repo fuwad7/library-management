@@ -1,0 +1,13 @@
+$kind: http-request
+url: "{{baseUrl}}/api/categories/updateCategory/3"
+method: PUT
+body:
+  type: json
+  content: "{\r
+
+    \  \"name\": \"Romance, Comedy\",\r
+
+    \  \"description\": \"Updated through Postman\"\r
+
+    }"
+order: 4408741424294898

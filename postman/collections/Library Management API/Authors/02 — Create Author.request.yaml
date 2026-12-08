@@ -1,0 +1,15 @@
+$kind: http-request
+url: "{{baseUrl}}/api/authors/createAuthor"
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \  \"name\": \"Nadim Ibne Akhtar\",\r
+
+    \  \"email\": \"nadimIBN2026@example.com\",\r
+
+    \  \"biography\": \"Author created for API testing\"\r
+
+    }"
+order: 244750441845107

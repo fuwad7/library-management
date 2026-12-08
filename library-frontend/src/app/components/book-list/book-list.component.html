@@ -1,0 +1,105 @@
+<div class="page-container">
+  <div class="page-header">
+    <h1>Books</h1>
+    <a routerLink="/books/add" class="btn btn-primary">
+      <span class="btn-icon">+</span> Add Book
+    </a>
+  </div>
+
+  <div *ngIf="successMessage" class="alert alert-success">
+    {{ successMessage }}
+  </div>
+  <div *ngIf="errorMessage" class="alert alert-error">
+    {{ errorMessage }}
+  </div>
+
+  <!-- Search & Filter Bar -->
+  <div class="filter-card">
+    <div class="filter-row">
+      <div class="search-box">
+        <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+          <path fill-rule="evenodd" d="M9 3.5a5.5 5.5 0 100 11 5.5 5.5 0 000-11zM2 9a7 7 0 1112.452 4.391l3.328 3.329a.75.75 0 11-1.06 1.06l-3.329-3.328A7 7 0 012 9z" clip-rule="evenodd" />
+        </svg>
+        <input type="text" [(ngModel)]="keyword" (keyup.enter)="onSearch()"
+               placeholder="Search by title, ISBN, or author..." class="form-control search-input">
+      </div>
+
+      <div class="select-box">
+        <select [(ngModel)]="selectedCategoryId" (change)="onCategoryFilter()" class="form-control filter-select">
+          <option [ngValue]="undefined">All Categories</option>
+          <option *ngFor="let cat of categories" [ngValue]="cat.id">{{ cat.name }}</option>
+        </select>
+      </div>
+
+      <div class="filter-actions">
+        <button (click)="onSearch()" class="btn btn-primary btn-search">
+          <svg class="btn-icon-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+            <path fill-rule="evenodd" d="M9 3.5a5.5 5.5 0 100 11 5.5 5.5 0 000-11zM2 9a7 7 0 1112.452 4.391l3.328 3.329a.75.75 0 11-1.06 1.06l-3.329-3.328A7 7 0 012 9z" clip-rule="evenodd" />
+          </svg>
+          Search
+        </button>
+        <button (click)="clearFilters()" class="btn btn-secondary btn-clear">
+          Clear
+        </button>
+      </div>
+    </div>
+
+    <div class="filter-footer">
+      <span class="results-info">
+        Showing <strong>{{ books.length }}</strong> of <strong>{{ totalElements }}</strong> books
+      </span>
+    </div>
+  </div>
+
+  <!-- Book Table -->
+  <div class="table-container">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Title</th>
+          <th>ISBN</th>
+          <th>Author</th>
+          <th>Category</th>
+          <th>Publisher</th>
+          <th>Year</th>
+          <th>Copies</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let book of books">
+          <td class="title-cell">{{ book.title }}</td>
+          <td>{{ book.isbn }}</td>
+          <td>{{ book.authorName }}</td>
+          <td><span class="category-badge">{{ book.categoryName }}</span></td>
+          <td>{{ book.publisher || '—' }}</td>
+          <td>{{ book.publishedYear || '—' }}</td>
+          <td>{{ book.totalCopies ?? '—' }}</td>
+          <td class="actions-cell">
+            <a [routerLink]="['/books/edit', book.id]" class="btn btn-sm btn-edit">Edit</a>
+            <button (click)="deleteBook(book.id!, book.title)" class="btn btn-sm btn-delete">Delete</button>
+          </td>
+        </tr>
+        <tr *ngIf="books.length === 0">
+          <td colspan="8" class="empty-message">No books found. Try adjusting your search or add a new book!</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Pagination -->
+  <div class="pagination" *ngIf="totalPages > 1">
+    <button (click)="goToPage(0)" [disabled]="currentPage === 0" class="btn btn-sm btn-page">First</button>
+    <button (click)="goToPage(currentPage - 1)" [disabled]="currentPage === 0" class="btn btn-sm btn-page">‹ Prev</button>
+
+    <button *ngFor="let page of getPageNumbers()"
+            (click)="goToPage(page)"
+            [class.active]="page === currentPage"
+            class="btn btn-sm btn-page btn-page-num">
+      {{ page + 1 }}
+    </button>
+
+    <button (click)="goToPage(currentPage + 1)" [disabled]="currentPage >= totalPages - 1" class="btn btn-sm btn-page">Next ›</button>
+    <button (click)="goToPage(totalPages - 1)" [disabled]="currentPage >= totalPages - 1" class="btn btn-sm btn-page">Last</button>
+  </div>
+</div>

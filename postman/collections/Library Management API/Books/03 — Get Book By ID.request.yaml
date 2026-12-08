@@ -1,0 +1,4 @@
+$kind: http-request
+url: "{{baseUrl}}/api/books/getBook/3"
+method: GET
+order: 1794784066270824

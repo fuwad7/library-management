@@ -1,0 +1,23 @@
+$kind: http-request
+url: "{{baseUrl}}/api/books/updateBook/3"
+method: PUT
+body:
+  type: json
+  content: "{\r
+
+    \  \"isbn\": \"PM-2026-001\",\r
+
+    \  \"title\": \"Learning Python\",\r
+
+    \  \"publisher\": \"Updated Publisher\",\r
+
+    \  \"publishedYear\": 2024,\r
+
+    \  \"totalCopies\": 8,\r
+
+    \  \"authorId\": 2,\r
+
+    \  \"categoryId\": 4\r
+
+    }"
+order: 3706879424797795

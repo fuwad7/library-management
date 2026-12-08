@@ -1,0 +1,49 @@
+<div class="page-container">
+  <div class="page-header">
+    <h1>{{ pageTitle }}</h1>
+    <a routerLink="/authors" class="btn btn-secondary">← Back to Authors</a>
+  </div>
+
+  <div *ngIf="errorMessage" class="alert alert-error">
+    {{ errorMessage }}
+  </div>
+
+  <div class="form-card">
+    <form [formGroup]="authorForm" (ngSubmit)="onSubmit()">
+      <div class="form-group">
+        <label for="name">Name <span class="required">*</span></label>
+        <input id="name" type="text" formControlName="name" class="form-control"
+               placeholder="Enter author name">
+        <div *ngIf="authorForm.get('name')?.touched && authorForm.get('name')?.errors" class="form-error">
+          <span *ngIf="authorForm.get('name')?.errors?.['required']">Name is required.</span>
+          <span *ngIf="authorForm.get('name')?.errors?.['maxlength']">Name must not exceed 100 characters.</span>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input id="email" type="email" formControlName="email" class="form-control"
+               placeholder="Enter email address">
+        <div *ngIf="authorForm.get('email')?.touched && authorForm.get('email')?.errors" class="form-error">
+          <span *ngIf="authorForm.get('email')?.errors?.['maxlength']">Email must not exceed 150 characters.</span>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="biography">Biography</label>
+        <textarea id="biography" formControlName="biography" class="form-control" rows="4"
+                  placeholder="Enter biography"></textarea>
+        <div *ngIf="authorForm.get('biography')?.touched && authorForm.get('biography')?.errors" class="form-error">
+          <span *ngIf="authorForm.get('biography')?.errors?.['maxlength']">Biography must not exceed 255 characters.</span>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary" [disabled]="authorForm.invalid">
+          {{ isEditMode ? 'Update Author' : 'Create Author' }}
+        </button>
+        <a routerLink="/authors" class="btn btn-secondary">Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>

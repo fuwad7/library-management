@@ -1,0 +1,42 @@
+<div class="page-container">
+  <div class="page-header">
+    <h1>Authors</h1>
+    <a routerLink="/authors/add" class="btn btn-primary">
+      <span class="btn-icon">+</span> Add Author
+    </a>
+  </div>
+
+  <div *ngIf="successMessage" class="alert alert-success">
+    {{ successMessage }}
+  </div>
+  <div *ngIf="errorMessage" class="alert alert-error">
+    {{ errorMessage }}
+  </div>
+
+  <div class="table-container">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Biography</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let author of authors">
+          <td>{{ author.name }}</td>
+          <td>{{ author.email || '—' }}</td>
+          <td class="biography-cell">{{ author.biography || '—' }}</td>
+          <td class="actions-cell">
+            <a [routerLink]="['/authors/edit', author.id]" class="btn btn-sm btn-edit">Edit</a>
+            <button (click)="deleteAuthor(author.id!, author.name)" class="btn btn-sm btn-delete">Delete</button>
+          </td>
+        </tr>
+        <tr *ngIf="authors.length === 0">
+          <td colspan="4" class="empty-message">No authors found. Add one to get started!</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

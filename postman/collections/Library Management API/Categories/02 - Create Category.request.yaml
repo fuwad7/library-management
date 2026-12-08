@@ -1,0 +1,13 @@
+$kind: http-request
+url: "{{baseUrl}}/api/categories/createCategory"
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \  \"name\": \"Comedy\",\r
+
+    \  \"description\": \"Category added through Postman\"\r
+
+    }"
+order: 3117075647991329

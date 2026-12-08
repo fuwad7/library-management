@@ -1,0 +1,43 @@
+src/main/java/com/example/library/
+│
+├── controller/
+│   ├── AuthorController.java
+│   ├── CategoryController.java
+│   └── BookController.java
+│
+├── service/
+│   ├── AuthorService.java
+│   ├── CategoryService.java
+│   └── BookService.java
+│
+├── repository/
+│   ├── AuthorRepository.java
+│   ├── CategoryRepository.java
+│   └── BookRepository.java
+│
+├── entity/
+│   ├── Author.java
+│   ├── Category.java
+│   └── Book.java
+│
+├── dto/
+│   ├── request/
+│   │   ├── AuthorRequest.java
+│   │   ├── CategoryRequest.java
+│   │   └── BookRequest.java
+│   └── response/
+│       ├── AuthorResponse.java
+│       ├── CategoryResponse.java
+│       └── BookResponse.java          <-- authorName, categoryName থাকবে
+│
+├── exception/
+│   ├── GlobalExceptionHandler.java
+│   ├── ResourceNotFoundException.java
+│   ├── DuplicateResourceException.java
+│   └── BusinessRuleException.java     <-- "author has books, cannot delete"
+│
+├── config/
+│   ├── CorsConfig.java                <-- Angular (4200) কে allow করতে
+│   └── (optional) ModelMapper / Mapper class
+│
+└── LibraryApplication.java            <-- main class

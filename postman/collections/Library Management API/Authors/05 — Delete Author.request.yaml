@@ -1,0 +1,4 @@
+$kind: http-request
+url: "{{baseUrl}}/api/authors/deleteAuthor/4"
+method: DELETE
+order: 4108014330101434

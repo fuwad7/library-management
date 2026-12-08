@@ -1,0 +1,13 @@
+GET /api/books?keyword=Java&categoryId=2&page=0&size=10
+   ↓
+BookController(listBooks(@RequestParam... , Pageable pageable))
+   ↓
+BookService.search(keyword, categoryId, pageable)
+   ↓
+BookRepository (JPQL / Specification)
+   SELECT b FROM Book b
+   JOIN b.author a
+   WHERE (:kw IS NULL OR b.title LIKE %:kw% OR b.isbn LIKE %:kw% OR a.name LIKE %:kw%)
+     AND (:catId IS NULL OR b.category.id = :catId)
+   ↓
+Page<BookResponse> return (content + totalPages + totalElements + ...)

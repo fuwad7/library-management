@@ -1,0 +1,7 @@
+$kind: http-request
+url: "{{baseUrl}}/api/authors/getAllAuthors"
+method: GET
+body:
+  type: json
+  content: ""
+order: 1792389186582
